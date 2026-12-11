@@ -2,18 +2,23 @@ def main():
     print("Welcome to cromarket")
 
     print("Chosse a option:")
-    print("[0] -> Exit\n[1] -> Crate account\n[2] -> Login")
-    escolha_usuario = int(input())
 
-    match escolha_usuario:
-        case 0:
-            print("See you next time")
-        case 1:
-            print("Create account")
-            create_user()
-        case 2:
-            print("Access in your account")
-            login_user()
+    while True:
+        print("[0] -> Exit\n[1] -> Crate account\n[2] -> Login")
+        user_choice = int(input())
+        match user_choice:
+            case 0:
+                print("See you next time")
+                break
+            case 1:
+                print("Create account")
+                create_user()
+            case 2:
+                print("Access in your account")
+                if login_user() == True:
+                    menu_principal()
+            case _:
+                print("Choose a valid option")
 
 
 def create_user():
@@ -24,17 +29,15 @@ def create_user():
     with open("Users.txt", "a", encoding="utf-8") as txt:
         txt.write(f"{name},{email},{password}\n")
 
-    print("User created was successfuly")
+    print("User created was successfuly!")
 
 
-def login_user():
+def login_user() -> bool:
     name = input("Your Username: ")
     email = input("Your Email: ")
     password = input("Your password: ")
 
     with open("Users.txt", "r", encoding="utf-8") as login:
-        # if name == login.readline(1):
-        #     print(f"acertou {line}")
         for line in login:
             user_data = line.strip("\n").split(",")
             if len(user_data) < 3:
@@ -42,12 +45,47 @@ def login_user():
             else:
                 if name == user_data[0] and email == user_data[1] and password == user_data[2]:
                     print("Login successful")
-                    return
+                    return True
 
     print("Invalid username or password")
+    return False
 
 
+def menu_principal():
+    print("\n\nWelcome to Main Menu\n\n")
 
+    while True:
+        print("[0] -> Logout\n[1] -> View list\n[2] -> Register item\n[3] -> Verify stock")
+        choose_menu = int(input())
+        match choose_menu:
+            case 0:
+                print("Logout successful")
+                break
+            case 1:
+                print("See your market list")
+                market_list()
+            case 2:
+                print("Register the product here")
+                register_product()
+            case 3:
+                print("Check your stock")
+            case _:
+                print("Choose a valid option")
+
+
+def register_product():
+    name_product = input("Name of product: ")
+    qtd_product = float(input("Quantity of product(L or kg): "))
+
+
+    # txt:
+        # nome_produto: quantidadae
+        # ...
+    # lista = {nome: qtd}
+
+
+def market_list():
+    if
 
 if __name__ == "__main__":
     main()
