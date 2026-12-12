@@ -77,6 +77,12 @@ def register_product():
     name_product = input("Name of product: ")
     qtd_product = float(input("Quantity of product(L or kg): "))
 
+# tem q ajustar pra colocar isso em um dicionário dentro de uma lista, e caso de erro
+
+    with open("items_registered.txt", "a", encoding="utf-8") as txt:
+        txt.write(f"{name_product}:{qtd_product}\n")
+
+    print("Item successfuly registered!")
 
     # txt:
         # nome_produto: quantidadae
