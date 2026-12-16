@@ -63,12 +63,13 @@ def menu_principal():
                 break
             case 1:
                 print("See your market list")
-                market_list()
+                #market_list()
             case 2:
                 print("Register the product here")
                 register_product()
             case 3:
                 print("Check your stock")
+                check_stock()
             case _:
                 print("Choose a valid option")
 
@@ -84,14 +85,11 @@ def register_product():
 
     print("Item successfuly registered!")
 
-    # txt:
-        # nome_produto: quantidadae
-        # ...
-    # lista = {nome: qtd}
+def check_stock():
 
-
-def market_list():
-    if
+    with open("items_registered.txt", "r", encoding="utf-8") as txt:
+        content = txt.read()
+    print(content)
 
 if __name__ == "__main__":
     main()
